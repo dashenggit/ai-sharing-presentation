@@ -64,6 +64,7 @@
     {role:'tool',tool_call_id:"call_00_CqXhaOVtpHx0ipjEovbK1146",content:"{\"exit_code\": 0, \"stdout\": \"所有断言测试通过\\n示例： [1, 2, 5, 5, 6, 9]\\n\", \"stderr\": \"\", \"file\": \"presentation/2026-12-01_bubble_sort.py\"}"},
     {role:'assistant',content:replayFinal}
   ];
+  if(replayEvents.length!==28)throw Error('真实运行记录不完整');
   el('demo-replay').addEventListener('click',()=>{
     if(controller)return;
     warn('');log.replaceChildren();
