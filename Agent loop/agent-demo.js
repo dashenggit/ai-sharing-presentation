@@ -3,7 +3,7 @@
   const log = el('demo-log'), status = el('demo-status'), run = el('demo-run'), stop = el('demo-stop');
   const keyInput = el('demo-key'), toggle = el('demo-key-toggle');
   const warning = el('demo-warning'), memoryList = el('demo-memory-list'), memoryCount = el('demo-memory-count');
-  const serviceBadge = el('demo-service-status'), serviceCommand = 'python "E:\\AI_communication\\Agent loop\\agent_demo_server.py"';
+  const serviceBadge = el('demo-service-status');
   let controller = null;
   const memory = new ConversationMemory();
   function warn(text){warning.textContent=text;warning.hidden=!text;}
@@ -22,14 +22,14 @@
   ];
   toggle.addEventListener('click',()=>{const show=keyInput.type==='password';keyInput.type=show?'text':'password';toggle.setAttribute('aria-label',show?'隐藏 API Key':'显示 API Key');toggle.setAttribute('aria-pressed',String(show));});
   async function refreshService(){
+    if(location.origin!=='http://127.0.0.1:8765'){
+      serviceBadge.textContent='请先启动本地 Python 服务，并从 http://127.0.0.1:8765/#2 打开本案例。';
+      serviceBadge.className='demo-service-status is-error';run.disabled=true;return false;
+    }
     try{
-      const response=await fetch('http://127.0.0.1:8765/api/status',{cache:'no-store'});
+      const response=await fetch('/api/status',{cache:'no-store'});
       if(!response.ok)throw Error();
       const info=await response.json();
-      if(location.origin!=='http://127.0.0.1:8765'){
-        serviceBadge.textContent='服务已启动；请从本地服务页面进入： http://127.0.0.1:8765/#2';
-        serviceBadge.className='demo-service-status is-warning';run.disabled=true;return false;
-      }
       serviceBadge.textContent='Python 服务已连接 · 文件保存至 '+info.directory;
       serviceBadge.className='demo-service-status is-ready';run.disabled=false;return true;
     }catch{
@@ -37,7 +37,6 @@
       serviceBadge.className='demo-service-status is-error';run.disabled=true;return false;
     }
   }
-  refreshService();
   async function localTool(name,args){
     let response;
     try{response=await fetch('/api/tool',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,arguments:args}),signal:controller.signal});}
@@ -67,7 +66,7 @@
   }
   run.addEventListener('click',async()=>{
     warn('');
-    if(location.origin!=='http://127.0.0.1:8765'){warn('请通过本地 Python 服务打开案例，不能从 file:// 页面运行。启动命令见页面提示。');return;}
+    if(location.origin!=='http://127.0.0.1:8765'){warn('请先启动本地 Python 服务，并通过 http://127.0.0.1:8765/#2 打开案例。');return;}
     if(run.disabled){warn('本地 Python 服务未连接。请启动页面提示的服务。');return;}
     const key=keyInput.value.trim(),base=el('demo-base').value.trim(),model=el('demo-model').value.trim(),task=el('demo-task').value.trim();
     if(!key){warn('请先填写 API Key。');keyInput.focus();return;}
