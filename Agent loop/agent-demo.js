@@ -119,4 +119,5 @@
   el('demo-clear').addEventListener('click',()=>{if(controller)return;log.replaceChildren();status.textContent='准备就绪';});
   function submitOnEnter(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!run.disabled)run.click();}}
   el('demo-task').addEventListener('keydown',submitOnEnter);for(const id of ['demo-key','demo-base','demo-model'])el(id).addEventListener('keydown',submitOnEnter);
+  refreshService();
 })();
