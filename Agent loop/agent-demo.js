@@ -16,7 +16,7 @@
     item.append(summary,body);log.appendChild(item);log.scrollTop=log.scrollHeight;
   }
   const definitions=[
-    {type:'function',function:{name:'write_file',description:'把 Python 源码保存到项目 presentation 文件夹。文件名必须描述功能，使用英文 snake_case，例如 bubble_sort.py。',parameters:{type:'object',properties:{path:{type:'string',description:'描述功能的 .py 文件名'},content:{type:'string',description:'完整 Python 源码，必须必须含覆盖用户需求的可执行 assert 测试断言'}},required:['path','content']}}},
+    {type:'function',function:{name:'write_file',description:'把 Python 源码保存到 presentation 文件夹。',parameters:{type:'object',properties:{path:{type:'string',description:'Python 文件名'},content:{type:'string',description:'完整 Python 源码'}},required:['path','content']}}},
     {type:'function',function:{name:'read_file',description:'读取 presentation 文件夹内已有的 Python 源码。',parameters:{type:'object',properties:{path:{type:'string'}},required:['path']}}},
     {type:'function',function:{name:'run_python',description:'用本机 Python 执行 presentation 文件并运行文件内的测试。返回退出码、标准输出、错误和实际保存路径。退出码非零表示失败，应修正源码并再次运行。',parameters:{type:'object',properties:{path:{type:'string'}},required:['path']}}}
   ];
@@ -92,7 +92,7 @@
         event('第 '+turn+' 轮 · LLM '+(calls.length?'选择工具':'输出回答'),{content:message.content,tool_calls:calls,说明:'展示模型实际返回的文本与工具调用。'});
         if(!calls.length){
           if(choice.finish_reason==='length')throw Error('模型输出达到长度上限。');
-          if(coding&&lastRunExit!==0){messages.push({role:'user',content:lastRunExit===null?'任务要求编写代码。请先把 Python 源码和可执行断言测试保存到 presentation 文件夹，调用 run_python，并依据退出码与输出修复。通过测试后再总结。':'最近一次 Python 执行或测试失败。请检查 messages 中的退出码和错误，修改源码并再次调用 run_python。只有退出码为 0 且测试断言通过后，才能总结。'});event('Agent loop · 要求完成实际运行与验证',messages.at(-1));continue;}
+          if(coding&&lastRunExit!==0){messages.push({role:'user',content:lastRunExit===null?'任务尚未验证完成。请使用可用工具实现并运行 Python 代码，根据验证结果修正；确认成功后再总结。':'上次 Python 运行或测试未通过。请根据工具返回的错误继续修正并再次验证；成功后再总结。'});event('Agent loop · 要求完成实际运行与验证',messages.at(-1));continue;}
           memory.commit(messages);renderMemory();status.textContent='运行完成';el('demo-task').value='';return;
         }
         for(const call of calls){
