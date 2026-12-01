@@ -27,6 +27,17 @@ body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background
 <style>.compare-stage-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}.compare-stage-pane{min-width:0}.compare-stage-pane>label{display:block;font-weight:700;color:#cce7e3;margin:4px 0 8px}.compare-compose{position:relative}.compare-stage-pane .compare-input{min-height:230px;margin:0;padding:12px 52px 48px 12px}.compare-send{position:absolute;right:10px;bottom:10px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--teal);color:#052127;padding:7px}.compare-send:hover{filter:brightness(1.08)}.compare-send:disabled{opacity:.45;cursor:wait}.compare-send svg{width:20px;height:20px}.compare-stage-response .compare-status{display:block;margin:0 0 8px;min-height:20px}.compare-stage-response{display:flex;flex-direction:column}.compare-stage-response .compare-output{flex:1;min-height:230px;margin:0;overflow:auto}.compare-stage-response .compare-actions{margin-bottom:10px}.compare-stage-response .compare-actions .btn{min-width:88px}@media(max-width:850px){.compare-stage-body{grid-template-columns:1fr}.compare-stage-pane .compare-input,.compare-stage-response .compare-output{min-height:180px}}
 </style>
 <style id="footer-navigation-refresh">.bottom{position:relative}.bottom .counter{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.bottom .controls{margin-left:auto}.bottom .controls .btn{min-width:46px;padding:9px 12px;font-size:22px;line-height:1}</style>
+
+<style id="brand-cover-refresh">
+.slide[data-name="开场"] .hero-art{left:34%;right:2%;top:7%;bottom:7%;width:auto;border:1px solid #72d6d066;border-radius:20px;background:#079eaf;box-shadow:0 28px 80px #0007}
+.slide[data-name="开场"] .hero-art img{object-fit:cover;object-position:center;filter:none}
+.slide[data-name="开场"] .hero-art:after{background:linear-gradient(90deg,#071715e8 0%,#071715b5 18%,#0717154a 38%,transparent 60%)}
+.slide[data-name="开场"] .hero>div:first-child{max-width:670px}
+.slide[data-name="开场"] .hero .highlight{color:#58d9dc}
+.slide[data-name="开场"] .hero .kicker:before{background:#12a9b7}
+.slide[data-name="开场"] .hero .btn.primary{background:#83e4df;border-color:#83e4df;color:#08211e}
+@media(max-width:850px){.slide[data-name="开场"] .hero-art{left:14%;right:-16%;top:5%;bottom:5%;opacity:.62;border-radius:16px}.slide[data-name="开场"] .hero-art:after{background:linear-gradient(90deg,#071715e8 0%,#071715a8 44%,#07171565 100%),linear-gradient(0deg,#071715c9,transparent 56%)}.slide[data-name="开场"] .hero .highlight{color:#8ce6e0}}
+</style>
 </head><body>
 <div class="shell"><aside class="sidebar"><div class="logo">SAINT LUCIA CONSULTING</div><nav class="nav" aria-label="章节导航" id="nav"></nav><div class="sidebar-footer">用更清晰的方式，与 AI 协作</div></aside><main class="main"><header class="top"><strong>AI Communication</strong><label class="mobile-nav mobile-chapters-label"><span class="sr-only">选择章节</span><select id="mobile-chapters" aria-label="选择章节"></select></label><span id="section-label">开场</span></header>
 
@@ -227,4 +238,4 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
     });
   }
 })(typeof globalThis!=='undefined'?globalThis:this);
-</script><script>(()=>{const current="93e7404477790fedb5f7211c0c8cfdd21980bdb4b3b89df6c36c92f6a29128f1";setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.json()).version!==current)location.reload();}catch(e){}},15000)})();</script></body></html>
+</script><script>(()=>{const current="c3abecf692c5b592444dfc0fd1fb0e0c7056287fe93b65c886946b53be1a3732";setInterval(async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.json()).version!==current)location.reload();}catch(e){}},15000)})();</script></body></html>
