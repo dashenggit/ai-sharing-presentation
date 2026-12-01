@@ -16,7 +16,7 @@
     item.append(summary,body);log.appendChild(item);log.scrollTop=log.scrollHeight;
   }
   const definitions=[
-    {type:'function',function:{name:'write_file',description:'把 Python 源码保存到项目 presentation 文件夹。文件名必须描述功能，使用英文 snake_case，例如 bubble_sort.py。',parameters:{type:'object',properties:{path:{type:'string',description:'描述功能的 .py 文件名'},content:{type:'string',description:'完整 Python 源码，必须包含针对用户需求的可执行测试断言'}},required:['path','content']}}},
+    {type:'function',function:{name:'write_file',description:'把 Python 源码保存到项目 presentation 文件夹。文件名必须描述功能，使用英文 snake_case，例如 bubble_sort.py。',parameters:{type:'object',properties:{path:{type:'string',description:'描述功能的 .py 文件名'},content:{type:'string',description:'完整 Python 源码，必须必须含覆盖用户需求的可执行 assert 测试断言'}},required:['path','content']}}},
     {type:'function',function:{name:'read_file',description:'读取 presentation 文件夹内已有的 Python 源码。',parameters:{type:'object',properties:{path:{type:'string'}},required:['path']}}},
     {type:'function',function:{name:'run_python',description:'用本机 Python 执行 presentation 文件并运行文件内的测试。返回退出码、标准输出、错误和实际保存路径。退出码非零表示失败，应修正源码并再次运行。',parameters:{type:'object',properties:{path:{type:'string'}},required:['path']}}}
   ];
@@ -103,7 +103,7 @@
             status.textContent='Runtime · '+call.function.name;
             if(args.path)args.path=agentFilename(args.path,runDate);
             result=await localTool(call.function.name,args);
-            if(call.function.name==='write_file'){const pathMatch=String(result).match(/已保存：([^\r\n]+)/);if(pathMatch)savedPath=pathMatch[1];}
+            if(call.function.name==='write_file'){const pathMatch=String(result).match(/已保存：([^\r\n]+)/);if(pathMatch)savedPath=pathMatch[1];lastRunExit=null;}
             if(call.function.name==='run_python'){try{lastRunExit=JSON.parse(result).exit_code;}catch{lastRunExit=1;}displayToolResult(call.function.name,result);}
           }catch(error){if(error.name==='AbortError')throw error;result='工具错误：'+error.message;lastRunExit=call.function.name==='run_python'?1:lastRunExit;warn(result+'；错误已回传给模型。');}
           event('Runtime · '+call.function.name+' 执行结果',result);
