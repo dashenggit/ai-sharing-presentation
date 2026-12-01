@@ -56,6 +56,7 @@
     return data;
   }
   function isCodingTask(text){return /(代码|编写|写一个|实现|程序|脚本|函数|算法|调试|修复.*代码|python|coding|code|program|script|implement|debug)/i.test(text);}
+  function requestsOtherLanguage(text){return /\b(javascript|typescript|java|c\+\+|cpp|\bc\b|golang|go语言|rust|ruby|php|swift|kotlin|c#|csharp)\b|JavaScript|TypeScript|Java语言|C\+\+|Rust语言|Go语言/i.test(text);}
   function displayToolResult(name,result){
     if(name!=='run_python')return;
     try{
@@ -74,7 +75,7 @@
     if(!model){warn('请填写模型名称。');el('demo-model').focus();return;}
     if(!task){warn('请输入任务或问题。');el('demo-task').focus();return;}
     try{const u=new URL(base);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw Error();}catch{warn('Base URL 无效，请填写完整的 http 或 https 地址。');return;}
-    const coding=isCodingTask(task), messages=memory.start(el('demo-system').value,task), runDate=new Date();
+    const coding=isCodingTask(task)&&!requestsOtherLanguage(task), messages=memory.start(el('demo-system').value,task), runDate=new Date();
     let lastRunExit=null, savedPath='';
     controller=new AbortController();run.disabled=true;stop.disabled=false;log.replaceChildren();
     event('初始 messages · 系统提示词 + 历史消息 + 当前任务',messages);
