@@ -15,6 +15,30 @@
     const body=document.createElement('pre');body.textContent=typeof content==='string'?content:JSON.stringify(content,(k,v)=>k==='reasoning_content'?'[已回传，界面不展示]':v,2);
     item.append(summary,body);log.appendChild(item);log.scrollTop=log.scrollHeight;
   }
+  const badSource='def bubble_sort(values):\n    return values\n\nassert bubble_sort([2, 1]) == [1, 2]\n';
+  const goodSource='def bubble_sort(values):\n    result = list(values)\n    for end in range(len(result) - 1, 0, -1):\n        for index in range(end):\n            if result[index] > result[index + 1]:\n                result[index], result[index + 1] = result[index + 1], result[index]\n    return result\n\nassert bubble_sort([3, 1, 2]) == [1, 2, 3]\nassert bubble_sort([5, 5, 1]) == [1, 5, 5]\nassert bubble_sort([]) == []\nprint("assertions passed")\n';
+  const replayCall=(id,name,args)=>({id,type:'function',function:{name,arguments:JSON.stringify(args)}});
+  const replayEvents=[
+    ['初始 messages · 系统提示词 + 当前任务',[{role:'system',content:'你是一个 Python 编码 Agent。本案例只支持 Python。'},{role:'user',content:'使用 Python 实现冒泡排序，并在断言失败时修复后重测。'}]],
+    ['第 1 轮 · 模拟模型选择 write_file',{content:null,tool_calls:[replayCall('write-bad','write_file',{path:'bubble_sort.py',content:badSource})]}],
+    ['Runtime · write_file 执行结果','已保存：presentation/2026-12-01_bubble_sort.py'],
+    ['上下文更新 · 保存结果加入 messages',{role:'tool',tool_call_id:'write-bad',content:'已保存：presentation/2026-12-01_bubble_sort.py'}],
+    ['第 2 轮 · 模拟模型选择 run_python',{content:null,tool_calls:[replayCall('run-bad','run_python',{path:'2026-12-01_bubble_sort.py'})]}],
+    ['Runtime · run_python 执行结果',{exit_code:1,stdout:'',stderr:'AssertionError：bubble_sort([2, 1]) 未返回 [1, 2]',file:'presentation/2026-12-01_bubble_sort.py'}],
+    ['上下文更新 · 失败结果加入 messages',{role:'tool',tool_call_id:'run-bad',content:JSON.stringify({exit_code:1,stderr:'AssertionError：bubble_sort([2, 1]) 未返回 [1, 2]'})}],
+    ['第 3 轮 · 模拟模型根据错误选择修复',{content:null,tool_calls:[replayCall('write-good','write_file',{path:'bubble_sort.py',content:goodSource})]}],
+    ['Runtime · write_file 保存修正版','已保存：presentation/2026-12-01_bubble_sort.py'],
+    ['第 4 轮 · 模拟模型选择重新运行测试',{content:null,tool_calls:[replayCall('run-good','run_python',{path:'2026-12-01_bubble_sort.py'})]}],
+    ['Runtime · run_python 执行结果',{exit_code:0,stdout:'assertions passed\n',stderr:'',file:'presentation/2026-12-01_bubble_sort.py'}],
+    ['上下文更新 · 成功结果加入 messages',{role:'tool',tool_call_id:'run-good',content:JSON.stringify({exit_code:0,stdout:'assertions passed\n',stderr:''})}],
+    ['第 5 轮 · 模拟模型输出最终答复','冒泡排序已修复，并通过普通输入、重复值和空列表的断言测试。']
+  ];
+  el('demo-replay').addEventListener('click',()=>{
+    if(controller)return;
+    warn('');log.replaceChildren();
+    replayEvents.forEach(([title,content])=>event(title,content));
+    status.textContent='预录回放完成 · 模拟模型';
+  });
   const definitions=[
     {type:'function',function:{name:'write_file',description:'把 Python 源码保存到 presentation 文件夹。',parameters:{type:'object',properties:{path:{type:'string',description:'Python 文件名'},content:{type:'string',description:'完整 Python 源码'}},required:['path','content']}}},
     {type:'function',function:{name:'read_file',description:'读取 presentation 文件夹内已有的 Python 源码。',parameters:{type:'object',properties:{path:{type:'string'}},required:['path']}}},
