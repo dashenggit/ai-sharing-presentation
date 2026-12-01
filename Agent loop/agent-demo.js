@@ -47,7 +47,42 @@
     ['Runtime · run_python 执行结果',{"exit_code": 0, "stdout": "所有断言测试通过\n示例： [1, 2, 5, 5, 6, 9]\n", "stderr": "", "file": "presentation/2026-12-01_bubble_sort.py"}],
     ['上下文更新 · 工具结果已加入 messages',{role:'tool',tool_call_id:"call_00_CqXhaOVtpHx0ipjEovbK1146",content:"{\"exit_code\": 0, \"stdout\": \"所有断言测试通过\\n示例： [1, 2, 5, 5, 6, 9]\\n\", \"stderr\": \"\", \"file\": \"presentation/2026-12-01_bubble_sort.py\"}"}],
     ['第 6 轮 · Runtime 将 messages 和工具定义发送给 LLM',{round:6,message_count:12,message_roles:["system", "user", "assistant", "tool", "assistant", "tool", "assistant", "tool", "assistant", "tool", "assistant", "tool"],available_tools:replayTools}],
-    ['第 6 轮 · LLM 输出最终答复',"已完成，文件保存为 `2026-12-01_bubble_sort.py`，运行退出码 0，所有断言测试通过。\n\n实现返回新列表，不修改原数据；支持可迭代输入，已有序时提前退出。平均/最坏时间复杂度 O(n²)，额外空间 O(n)。\n\n测试覆盖普通输入、重复值、空列表、迭代器、range，以及 200 组随机数据对照内置 sorted。过程中根据 UnicodeEncodeError 将控制台输出改为 UTF-8 并移除不兼容符号，重跑后通过。"]
+    ['第 6 轮 · LLM 输出最终答复',replayFinal]
+  ];
+  const replayFinal='已完成，文件保存为 `2026-12-01_bubble_sort.py`（路径以项目相对路径展示），运行退出码 0，输出：
+
+```
+所有断言测试通过
+示例： [1, 2, 5, 5, 6, 9]
+```
+
+**实现要点**
+
+- `bubble_sort(data)`：先 `list(data)` 拷贝，返回新的升序列表，不修改原数据；支持可比较元素和可迭代输入。
+- 每轮固定尾部已就位元素，并用 `swapped` 标志在已有序时提前结束。
+- 平均/最坏时间复杂度 O(n²)，额外空间 O(n)。
+
+**测试覆盖**：普通输入、重复值、空列表、迭代器、range、原数据未被修改，以及 200 组随机数据与 `sorted()` 对照。
+
+过程中修复了控制台编码问题：GBK 无法打印 `✔`，模型加入 UTF-8 输出配置并移除该符号，重跑后通过。';
+  const replayMessages=[
+    {role:'system',content:'你是一个 Python 编码 Agent。本案例只支持 Python。'},
+    {role:'user',content:'使用 Python 编写冒泡排序。保存为可描述功能的 .py 文件，并运行断言测试：普通输入、重复值、空列表。'},
+    {role:'assistant',content:'',tool_calls:[replayCall('call_00_VGOP4rPfDHjq18GmoUgY0525','write_file',{path:'bubble_sort.py',content:initialSource})]},
+    {role:'tool',tool_call_id:'call_00_VGOP4rPfDHjq18GmoY0525',content:'已保存：presentation/2026-12-01_bubble_sort.py
+源码字符数：2139'},
+    {role:'assistant',content:'',tool_calls:[replayCall('call_00_tS0KDsscGkKbupFoi8jP0875','run_python',{path:'2026-12-01_bubble_sort.py'})]},
+    {role:'tool',tool_call_id:'call_00_tS0KDsscGkKbupFoi8jP0875',content:JSON.stringify({exit_code:1,stdout:'',stderr:'UnicodeEncodeError: GBK 控制台无法打印 ✔',file:'presentation/2026-12-01_bubble_sort.py'})},
+    {role:'assistant',content:'',tool_calls:[replayCall('call_00_4jlA77raAdQs2aeDc8My0271','read_file',{path:'2026-12-01_bubble_sort.py'})]},
+    {role:'tool',tool_call_id:'call_00_4jlA77raAdQs2aeDc8My0271',content:initialSource},
+    {role:'assistant',content:'',tool_calls:[replayCall('call_00_g8HCrNUerWkeJXO4J8yM1971','write_file',{path:'bubble_sort.py',content:correctedSource})]},
+    {role:'tool',tool_call_id:'call_00_g8HCrNUerWkeJXO4J8yM1971',content:'已保存：presentation/2026-12-01_bubble_sort.py
+源码字符数：2288'},
+    {role:'assistant',content:'',tool_calls:[replayCall('call_00_CqXhaOVtpHx0ipjEovbK1146','run_python',{path:'2026-12-01_bubble_sort.py'})]},
+    {role:'tool',tool_call_id:'call_00_CqXhaOVtpHx0ipjEovbK1146',content:JSON.stringify({exit_code:0,stdout:'所有断言测试通过
+示例： [1, 2, 5, 5, 6, 9]
+',stderr:'',file:'presentation/2026-12-01_bubble_sort.py'})},
+    {role:'assistant',content:replayFinal}
   ];
   el('demo-replay').addEventListener('click',()=>{
     if(controller)return;
